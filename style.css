@@ -1,0 +1,347 @@
+/* ===============================
+   RESET E FUNDO
+   =============================== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #e5e7eb;
+    background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url("assets/fundonoite.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    line-height: 1.6;
+    overflow-x: hidden; /* Evita barra de rolagem lateral no celular */
+}
+
+/* ===============================
+   HEADER
+   =============================== */
+header {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #38bdf8, #22c55e);
+    color: #020617;
+    position: relative;
+}
+
+header h1 { 
+    font-size: clamp(32px, 8vw, 56px);
+    margin: 0; 
+    font-weight: 800;
+}
+
+header p.bem-vindo { 
+    font-size: 20px; 
+    color: rgba(2, 6, 23, 0.8);
+    margin-top: 10px; 
+    font-weight: 500;
+}
+
+/* ===============================
+   BOTÕES DE IDIOMA
+   =============================== */
+.idiomas-topo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 8px;
+}
+
+.idiomas-topo button {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.idiomas-topo button:hover { 
+    transform: scale(1.1) translateY(-2px); 
+    background: rgba(255, 255, 255, 0.4); 
+}
+
+/* ===============================
+   CARDS E LAYOUT PRINCIPAL
+   =============================== */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 40px 20px;
+}
+
+.container-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+}
+
+.card-inicial {
+    background-color: #0f172a;
+    width: 220px;
+    height: 220px;
+    padding: 25px;
+    border-radius: 24px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+.card-inicial:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: #38bdf8;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+}
+
+/* Delays das animações */
+.card-inicial:nth-child(1) { animation-delay: 0.2s; }
+.card-inicial:nth-child(2) { animation-delay: 0.4s; }
+.card-inicial:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   GLASSMORPHISM (EFEITO DE VIDRO)
+   =============================== */
+.card, .card-clean-destaque, .centralizado {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    width: 90%; /* Ajuste para telas pequenas */
+    text-align: center;
+}
+
+/* ===============================
+   FRASE DE DESTAQUE E DIGITAÇÃO
+   =============================== */
+.frase-principal {
+    font-size: clamp(20px, 5vw, 28px);
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.subtitulo-jornada {
+    font-size: 18px;
+    color: #32CD32; /* Seu verde limão favorito */
+    margin: 15px 0;
+    font-weight: 500;
+    min-height: 24px;
+}
+
+.frase-secundaria {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.frase-secundaria strong {
+    color: #22c55e;
+}
+
+/* ===============================
+   REDES SOCIAIS
+   =============================== */
+.redes { 
+    display: flex; 
+    justify-content: center; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+}
+
+.card-rede {
+    background-color: #1e293b;
+    width: 120px;
+    padding: 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #f8fafc;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.card-rede img { width: 40px; margin-bottom: 10px; }
+.card-rede:hover { transform: translateY(-5px); background-color: #334155; }
+
+/* Filtro LinkedIn em breve */
+.grayscale { filter: grayscale(1); opacity: 0.6; cursor: not-allowed; }
+
+/* ===============================
+   BOTÕES (AÇÃO PRINCIPAL)
+   =============================== */
+.botao {
+    display: inline-block;
+    background: #00d4ff;
+    color: #020617;
+    padding: 12px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.botao:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 212, 255, 0.4);
+    background: #00f2ff;
+}
+
+/* ===============================
+   PÁGINA FUTURO.HTML
+   =============================== */
+.container-texto-futuro {
+    text-align: center;
+    line-height: 1.8;
+    color: #e2e8f0;
+    margin-bottom: 20px;
+}
+
+/* ===============================
+   FOOTER
+   =============================== */
+footer {
+    text-align: center;
+    padding: 60px 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Container para as empresas ficarem lado a lado */
+.container-empresas {
+    display: flex; /* Ativa o alinhamento em linha */
+    flex-direction: row; /* Garante que fiquem lado a lado */
+    justify-content: center; /* Centraliza o grupo na tela */
+    align-items: center; /* Alinha a altura deles */
+    gap: 15px; /* Espaço entre cada card */
+    margin-top: 25px;
+    flex-wrap: nowrap; /* FORÇA a ficarem na mesma linha */
+}
+
+/* Pequeno ajuste no tamanho para caberem os 4 sem apertar */
+.card-empresa {
+    flex: 1; /* Faz todos terem a mesma largura */
+    min-width: 120px; /* Largura mínima para não ficarem magros demais */
+    max-width: 160px; /* Largura máxima para não ficarem gigantes */
+    padding: 15px;
+}
+
+/* Estilo do card de cada empresa */
+.card-empresa {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    width: 150px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.card-empresa img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    filter: grayscale(0.5); /* Fica levemente cinza */
+    transition: 0.3s;
+}
+
+.card-empresa p {
+    margin: 0;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+/* Efeito ao passar o mouse */
+.card-empresa:hover {
+    transform: translateY(-5px);
+    background: rgba(56, 189, 248, 0.1);
+    border-color: #38bdf8;
+}
+
+.card-empresa:hover img {
+    filter: grayscale(0); /* A cor volta ao normal no hover */
+    transform: scale(1.1);
+}
+
+/* Brilho verde para Nvidia */
+.card-empresa:has(img[alt="Nvidia"]):hover {
+    border-color: #76b900;
+    box-shadow: 0 0 20px rgba(118, 185, 0, 0.3);
+}
+
+/* Brilho branco/prata para Apple */
+.card-empresa:has(img[alt="Apple"]):hover {
+    border-color: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.cargo-empresa {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8; /* Cinza suave */
+    margin-top: 5px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* No hover do card, o cargo ganha mais vida */
+.card-empresa:hover .cargo-empresa {
+    color: #38bdf8;
+}
+
+.cargo-empresa {
+    display: block;
+    font-size: 12px;
+    color: #38bdf8; /* Azul destaque */
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.local-empresa {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8; /* Cinza suave */
+    margin-top: 4px;
+}
+
+.salario-empresa {
+    display: inline-block;
+    font-size: 11px;
+    color: #ffffff;
+    background-color: #22c55e; /* Verde "Dinheiro" */
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+    box-shadow: 0 2px 5px rgba(34, 197, 94, 0.3);
+}
